@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rainy Night Quiz</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    color:white;
+    overflow:hidden;
+
+    background:
+    linear-gradient(rgba(5,10,20,0.8),rgba(5,10,20,0.9)),
+    url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1920&q=80");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.rain{
+    position:fixed;
+    width:2px;
+    height:20px;
+    background:rgba(255,255,255,0.5);
+    animation:rain linear infinite;
+}
+
+@keyframes rain{
+    from{
+        transform:translateY(-100px);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    margin:100px auto;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    background:#1f2937;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#374151;
+}
+
+h1{
+    color:#87ceeb;
+}
+
+#result{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="rainContainer"></div>
+
+<div class="container">
+
+    <div id="quiz">
+        <h1>🌧 Rainy London Quiz 🌧</h1>
+        <h2 id="question"></h2>
+        <div id="answers"></div>
+    </div>
+
+    <div id="result">
+        <h1>🏆 MISSION COMPLETE 🏆</h1>
+
+        <h2>🎉 Чи бүх асуултад зөв хариуллаа!</h2>
+
+        <h2>🎁 Шагналууд нээгдлээ:</h2>
+
+        <p>🍳 Найз залуудаа хоол хийж өгөх</p>
+        <p>😆 Найз залуугаа эрхлүүлэх</p>
+        <p>🎮 Найз залуугийнхаа дуртай зүйлийг хамт хийх</p>
+        <p>💆 Найз залуудаа массаж хийж өгөх</p>
+
+        <br>
+
+        <h1>❤️ Official Winner ❤️</h1>
+        <h2>"Чи намайг хожлоо."</h2>
+
+        <p>🌧 Outside it's raining in London...</p>
+        <p>✨ But you cleared every stage.</p>
+    </div>
+
+</div>
+
+<script>
+
+for(let i=0;i<150;i++){
+    let rain=document.createElement("div");
+    rain.className="rain";
+    rain.style.left=Math.random()*100+"vw";
+    rain.style.animationDuration=(0.5+Math.random())+"s";
+    rain.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(rain);
+}
+
+const questions=[
+{
+q:"Миний дуртай өнгө аль нь вэ?",
+a:["Цэнхэр","Ногоон","Улаан","Ягаан"],
+c:2
+},
+{
+q:"Миний дуртай хоол юу вэ?",
+a:["Гурилтай шөл","Тахиа","Хуушуур","Цуйван"],
+c:3
+},
+{
+q:"Миний дуртай тоглоом юу вэ?",
+a:["CS2","Dota2","Valorant","PUBG"],
+c:0
+},
+{
+q:"Миний дуртай амьтан юу вэ?",
+a:["Нохой","Муур","Морь","Үхэр"],
+c:0
+},
+{
+q:"Миний дуртай улирал юу вэ?",
+a:["Хавар","Зун","Намар","Өвөл"],
+c:3
+},
+{
+q:"Миний дуртай уух зүйл юу вэ?",
+a:["Кола","Кофе","Сүүтэй цай","Энергийн ундаа"],
+c:2
+},
+{
+q:"Миний сонсох дуртай хөгжим юу вэ?",
+a:["Рок","Поп","Chill тайван хөгжим","EDM"],
+c:2
+},
+{
+q:"Би ямар хүн бэ?",
+a:["Өглөөний хүн","Шөнийн хүн","Аль аль нь","Мэдэхгүй"],
+c:1
+},
+{
+q:"Миний дуртай кино төрөл юу вэ?",
+a:["Аймшгийн","Инээдмийн","Action","Fantasy"],
+c:2
+}
+];
+
+let current=0;
+
+function showQuestion(){
+
+    if(current>=questions.length){
+        document.getElementById("quiz").style.display="none";
+        document.getElementById("result").style.display="block";
+        return;
+    }
+
+    document.getElementById("question").innerText=
+    (current+1)+". "+questions[current].q;
+
+    let html="";
+
+    for(let i=0;i<4;i++){
+        html+=`
+        <button onclick="check(${i})">
+        ${questions[current].a[i]}
+        </button>
+        `;
+    }
+
+    document.getElementById("answers").innerHTML=html;
+}
+
+function check(answer){
+
+    if(answer==questions[current].c){
+        current++;
+        showQuestion();
+    }
+    else{
+        alert("❌ Буруу байна! Дахин оролдоорой.");
+    }
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
